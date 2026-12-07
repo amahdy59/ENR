@@ -357,9 +357,21 @@ function CheckRow({
   count: number;
   checked: boolean;
   onChange: (v: boolean) => void;
+function CheckRow({
+  label,
+  count,
+  checked,
+  onChange,
+  icon: Icon,
+}: {
+  label: string;
+  count: number;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  icon?: React.FC<{ className?: string; style?: React.CSSProperties }>;
 }) {
   return (
-    <label className="flex items-center justify-between py-1.5 cursor-pointer">
+    <label className="flex min-h-[44px] items-center justify-between py-1.5 cursor-pointer">
       <div className="flex items-center gap-2">
         <input
           type="checkbox"
@@ -461,10 +473,10 @@ function Sidebar({
         </div>
       </div>
 
-      <div>
-        <h3 className="text-[13px] font-semibold mb-1" style={{ color: TEXT_PRIMARY }}>
+      <fieldset>
+        <legend className="text-[13px] font-semibold mb-1" style={{ color: TEXT_PRIMARY }}>
           {bi("Train Type", "نوع القطار")}
-        </h3>
+        </legend>
         <CheckRow
           icon={Zap}
           label={bi("VIP / Talgo", "في آي بي / تالجو")}
@@ -500,12 +512,12 @@ function Sidebar({
           checked={filter.kinds.has("sleeper")}
           onChange={() => setFilter({ ...filter, kinds: toggle(filter.kinds, "sleeper") })}
         />
-      </div>
+      </fieldset>
 
-      <div>
-        <h3 className="text-[13px] font-semibold mb-1" style={{ color: TEXT_PRIMARY }}>
+      <fieldset>
+        <legend className="text-[13px] font-semibold mb-1" style={{ color: TEXT_PRIMARY }}>
           {bi("Class", "الدرجة")}
-        </h3>
+        </legend>
         {ALL_CLASSES.filter((c) => classCount(c) > 0).map((c) => (
           <CheckRow
             key={c}
@@ -515,7 +527,7 @@ function Sidebar({
             onChange={() => setFilter({ ...filter, classes: toggle(filter.classes, c) })}
           />
         ))}
-      </div>
+      </fieldset>
 
       <div>
         <h3 className="text-[13px] font-semibold mb-2" style={{ color: TEXT_PRIMARY }}>
@@ -577,7 +589,7 @@ function Sidebar({
         <h3 className="text-[13px] font-semibold mb-2" style={{ color: TEXT_PRIMARY }}>
           {bi("Special Requirements", "احتياجات خاصة")}
         </h3>
-        <label className="flex items-center justify-between cursor-pointer">
+        <label className="flex min-h-[44px] items-center justify-between cursor-pointer">
           <span className="flex items-center gap-2 text-[13px]" style={{ color: TEXT_PRIMARY }}>
             <Accessibility className="h-3.5 w-3.5" style={{ color: TEXT_TERTIARY }} />
             {bi("Accessible trains only", "قطارات مهيّأة فقط")}

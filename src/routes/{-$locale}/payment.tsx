@@ -113,9 +113,9 @@ function Stepper() {
   return <BookingProgress current={4} />;
 }
 
-function Label({ children }: { children: React.ReactNode }) {
+function Label({ htmlFor, children }: { htmlFor?: string; children: React.ReactNode }) {
   return (
-    <label className="mb-1.5 block text-[13px] font-medium" style={{ color: TEXT_PRIMARY }}>
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-medium" style={{ color: TEXT_PRIMARY }}>
       {children}
     </label>
   );
@@ -138,7 +138,7 @@ function TextField({
       type={type}
       placeholder={placeholder}
       defaultValue={defaultValue}
-      className="w-full rounded-md border px-3 py-2.5 text-[14px] outline-none transition-colors focus:border-[color:var(--color-brand-primary)]"
+      className="w-full rounded-md border px-3 py-2.5 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
       style={{
         borderColor: BORDER,
         background: "var(--color-background-elevated)",
@@ -326,22 +326,22 @@ function PaymentPage() {
               className="mt-6 rounded-lg border p-6"
               style={{ borderColor: BORDER, background: "var(--color-background-elevated)" }}
             >
-              <div className="grid gap-5">
-                <div>
-                  <Label>{bi("Cardholder name", "اسم حامل البطاقة")}</Label>
+              <div className="grid gap-6">
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="cardname">{bi("Cardholder name", "اسم حامل البطاقة")}</Label>
                   <TextField id="cardname" placeholder={bi("Ahmed Mansour", "أحمد منصور")} />
                 </div>
-                <div>
-                  <Label>{bi("Card number", "رقم البطاقة")}</Label>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="cardnum">{bi("Card number", "رقم البطاقة")}</Label>
                   <TextField id="cardnum" placeholder="1234 5678 9012 3456" />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label>{bi("Expiry (MM/YY)", "تاريخ الانتهاء (ش/س)")}</Label>
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <Label htmlFor="exp">{bi("Expiry (MM/YY)", "تاريخ الانتهاء (ش/س)")}</Label>
                     <TextField id="exp" placeholder="09/28" />
                   </div>
-                  <div>
-                    <Label>{bi("CVV", "رمز CVV")}</Label>
+                  <div className="flex flex-col gap-2">
+                    <Label htmlFor="cvv">{bi("CVV", "رمز CVV")}</Label>
                     <TextField id="cvv" placeholder="123" />
                   </div>
                 </div>
@@ -364,8 +364,10 @@ function PaymentPage() {
               className="mt-6 rounded-lg border p-6"
               style={{ borderColor: BORDER, background: "var(--color-background-elevated)" }}
             >
-              <Label>{bi("Mobile wallet number", "رقم محفظة الهاتف")}</Label>
-              <TextField id="wallet" placeholder="+20 100 123 4567" />
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="wallet">{bi("Mobile wallet number", "رقم محفظة الهاتف")}</Label>
+                <TextField id="wallet" placeholder="+20 100 123 4567" />
+              </div>
               <p className="mt-3 text-[12px]" style={{ color: TEXT_TERTIARY }}>
                 {bi(
                   "Supported: Vodafone Cash, Orange Money, Etisalat Cash, WE Pay.",

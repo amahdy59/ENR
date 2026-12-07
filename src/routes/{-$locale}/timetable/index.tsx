@@ -121,7 +121,7 @@ function TimetableIndex() {
                 type="button"
                 aria-haspopup="dialog"
                 aria-expanded={openDate}
-                className="field-interaction flex h-12 w-full items-center gap-2 rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-background-elevated)] px-3 text-start text-[15px] text-[color:var(--color-text-primary)]"
+                className="field-interaction flex h-12 w-full items-center gap-2 rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-background-elevated)] px-3 text-start text-base text-[color:var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
               >
                 <CalendarIcon
                   className="icon-pop size-[18px] text-[color:var(--color-text-brand)]"
@@ -155,7 +155,7 @@ function TimetableIndex() {
 
         <button
           type="submit"
-          className="press-scale inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[color:var(--color-brand-primary)] text-sm font-semibold text-white md:col-span-2"
+          className="press-scale inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[color:var(--color-brand-primary)] text-base font-semibold text-white md:col-span-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[color:var(--color-brand-primary)]"
         >
           <Search className="size-4" aria-hidden="true" />
           {bi("Search timetable", "ابحث في المواعيد")}

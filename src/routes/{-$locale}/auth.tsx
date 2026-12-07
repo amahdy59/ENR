@@ -128,51 +128,63 @@ function AuthPage() {
           <div className="h-px flex-1 bg-[color:var(--color-border-default)]" />
         </div>
 
-        <form onSubmit={handleEmail} className="flex flex-col gap-3">
+        <form onSubmit={handleEmail} className="flex flex-col gap-6">
           {mode === "signup" && (
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="font-semibold">{bi("Full name", "الاسم الكامل")}</span>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="fullname" className="text-sm font-semibold text-[color:var(--color-text-primary)]">
+                {bi("Full name", "الاسم الكامل")}
+              </label>
               <input
+                id="fullname"
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-sm"
+                className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
               />
-            </label>
+            </div>
           )}
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold">{bi("Email", "البريد الإلكتروني")}</span>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="email" className="text-sm font-semibold text-[color:var(--color-text-primary)]">
+              {bi("Email", "البريد الإلكتروني")}
+            </label>
             <input
+              id="email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-sm"
+              className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
               dir="ltr"
+              aria-describedby={error ? "auth-error" : undefined}
             />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold">{bi("Password", "كلمة المرور")}</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="password" className="text-sm font-semibold text-[color:var(--color-text-primary)]">
+              {bi("Password", "كلمة المرور")}
+            </label>
             <input
+              id="password"
               type="password"
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-sm"
+              className="h-11 rounded-lg border border-[color:var(--color-border-default)] px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
               dir="ltr"
+              aria-describedby={error ? "auth-error" : undefined}
             />
-          </label>
+          </div>
           {error && (
-            <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </p>
+            <div id="auth-error" role="alert" className="flex items-center gap-2 rounded-md border border-red-500 bg-red-50 px-3 py-2 text-sm text-red-700">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <p>{error}</p>
+            </div>
           )}
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 flex h-11 items-center justify-center rounded-lg bg-[color:var(--color-brand-primary)] text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
+            className="mt-2 flex h-11 items-center justify-center rounded-lg bg-[color:var(--color-brand-primary)] text-base font-semibold text-white hover:brightness-110 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[color:var(--color-brand-primary)]"
           >
             {loading
               ? bi("Please wait…", "يُرجى الانتظار…")

@@ -9,7 +9,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: {
       entry: "server",
-      preset: "github-pages",
-    },
+      preset: "github-pages"
+    }
   },
 });

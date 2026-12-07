@@ -116,17 +116,19 @@ function Stepper() {
 }
 
 function Label({
+  htmlFor,
   children,
   required,
   optional,
 }: {
+  htmlFor?: string;
   children: React.ReactNode;
   required?: boolean;
   optional?: boolean;
 }) {
   const bi = useBi();
   return (
-    <label className="mb-1.5 block text-[13px] font-medium" style={{ color: TEXT_PRIMARY }}>
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-medium" style={{ color: TEXT_PRIMARY }}>
       {children}
       {required && <span style={{ color: AMBER_TEXT }}> *</span>}
       {optional && (
@@ -165,7 +167,7 @@ function TextField({
         type={type}
         placeholder={placeholder}
         defaultValue={defaultValue}
-        className="w-full rounded-md border px-3 py-2.5 text-[14px] outline-none transition-colors focus:border-[color:var(--color-brand-primary)]"
+        className="w-full rounded-md border px-3 py-2.5 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]"
         style={{
           borderColor: BORDER,
           background: "var(--color-background-elevated)",
@@ -350,9 +352,9 @@ function PassengerPage() {
               </h2>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <Label required>{bi("First Name", "الاسم الأول")}</Label>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="fname" required>{bi("First Name", "الاسم الأول")}</Label>
                 <TextField id="fname" placeholder={bi("e.g. Ahmed", "مثلاً: أحمد")} />
                 <Hint>
                   {bi(
@@ -361,8 +363,8 @@ function PassengerPage() {
                   )}
                 </Hint>
               </div>
-              <div>
-                <Label required>{bi("Last Name", "اسم العائلة")}</Label>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="lname" required>{bi("Last Name", "اسم العائلة")}</Label>
                 <TextField id="lname" placeholder={bi("e.g. Mansour", "مثلاً: منصور")} />
                 <Hint>
                   {bi(
@@ -373,8 +375,8 @@ function PassengerPage() {
               </div>
             </div>
 
-            <div className="mt-5">
-              <Label required>{bi("Email Address", "البريد الإلكتروني")}</Label>
+            <div className="mt-6 flex flex-col gap-2">
+              <Label htmlFor="email" required>{bi("Email Address", "البريد الإلكتروني")}</Label>
               <TextField id="email" type="email" placeholder="ahmed.m@example.com" />
               <Hint>
                 {bi(
@@ -384,8 +386,8 @@ function PassengerPage() {
               </Hint>
             </div>
 
-            <div className="mt-5">
-              <Label optional>{bi("Phone Number", "رقم الهاتف")}</Label>
+            <div className="mt-6 flex flex-col gap-2">
+              <Label htmlFor="phone" optional>{bi("Phone Number", "رقم الهاتف")}</Label>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -419,9 +421,9 @@ function PassengerPage() {
               </Hint>
             </div>
 
-            <div className="mt-5">
-              <Label required>{bi("National ID / Passport", "الرقم القومي / جواز السفر")}</Label>
-              <TextField id="natid" placeholder={bi("Enter ID number", "أدخل رقم الهوية")} />
+            <div className="mt-6 flex flex-col gap-2">
+              <Label htmlFor="natid" required>{bi("National ID / Passport", "الرقم القومي / جواز السفر")}</Label>
+              <TextField id="natid" type="number" placeholder={bi("Enter ID number", "أدخل رقم الهوية")} />
               <Hint>
                 {bi(
                   "14-digit Egyptian National ID, or passport number",

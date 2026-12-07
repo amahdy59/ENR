@@ -451,7 +451,7 @@ function PlannerField({
           aria-invalid={invalid || undefined}
           aria-required={required || undefined}
           aria-describedby={invalid ? `${errorId} ${helperId}` : helperId}
-          className={`field-interaction h-12 w-full rounded-lg border bg-[color:var(--color-background-elevated)] ps-10 pe-3 text-[15px] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-placeholder)] ${
+          className={`field-interaction h-12 w-full rounded-lg border bg-[color:var(--color-background-elevated)] ps-10 pe-3 text-base text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-placeholder)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)] ${
             invalid
               ? "border-[color:var(--color-status-error-vivid)] ring-2 ring-[color:var(--color-status-error-vivid)]/40"
               : "border-[color:var(--color-border-default)]"
@@ -541,7 +541,7 @@ function PlannerDateField({
             aria-expanded={open}
             aria-describedby={invalid ? `${errorId} ${helperId}` : helperId}
             className={cn(
-              "field-interaction group flex h-12 w-full items-center gap-2 rounded-lg border bg-[color:var(--color-background-elevated)] ps-3 pe-3 text-start text-[15px] text-[color:var(--color-text-primary)]",
+              "field-interaction group flex h-12 w-full items-center gap-2 rounded-lg border bg-[color:var(--color-background-elevated)] ps-3 pe-3 text-start text-base text-[color:var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-brand-primary)]",
               invalid
                 ? "border-[color:var(--color-status-error-vivid)] ring-2 ring-[color:var(--color-status-error-vivid)]/40"
                 : "border-[color:var(--color-border-default)]",
